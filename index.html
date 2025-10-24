@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 WISEROBOTICS AND STEM Quiz Time! 💡</title>
+    <style>
+        /* ---------------------------------------------------- */
+        /* CSS: Global and Layout Styling */
+        /* ---------------------------------------------------- */
+
+        :root {
+            --primary-color: #3498db; /* Blue */
+            --secondary-color: #2ecc71; /* Green */
+            --accent-color: #f39c12; /* Orange */
+            --background-color: #ecf0f1; /* Light Gray */
+            --text-color: #2c3e50; /* Dark Blue/Gray */
+        }
+
+        body {
+            /* Changed font to a clearer, non-curly one */
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif; 
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        /* Logo Container Style */
+        #logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #logo-container img {
+            max-width: 150px; 
+            height: auto;
+            border-radius: 8px; 
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+        
+        /* UPDATED INSTRUCTIONS SECTION STYLE */
+        #instructions-section {
+            background-color: #e8f8f5; /* Very light green background */
+            border: 3px solid var(--secondary-color); /* Strong green border */
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        #instructions-section h2 {
+            color: var(--text-color);
+            font-size: 1.8em;
+            margin-top: 0;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        #instructions-section ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        #instructions-section li {
+            margin-bottom: 15px;
+            font-size: 1.2em; /* Increased font size */
+            font-weight: bold; /* All instruction text is bold */
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+
+        /* Styling for key points within instructions */
+        #instructions-section li strong {
+            color: var(--primary-color);
+            font-weight: bolder;
+        }
+        
+        #continue-btn {
+            background-color: var(--primary-color);
+            width: 100%;
+            margin-top: 15px;
+            font-size: 1.5em;
+        }
+        #continue-btn:hover { background-color: #2980b9; }
+        /* END UPDATED INSTRUCTIONS SECTION STYLE */
+
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2.5em; 
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+        
+        /* Student Info Section */
+        #info-section {
+             display: none; /* Hidden initially, shown after instructions */
+        }
+        
+        .info-input label {
+            display: block;
+            font-size: 1.2em;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .info-input input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-size: 1.1em;
+            box-sizing: border-box;
+        }
+
+        /* Quiz Question Display */
+        #quiz-section {
+            display: none; /* Hidden until start button is pressed */
+        }
+
+        #question-display {
+            min-height: 100px; 
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 10px;
+            background-color: #f0f8ff; /* Lightest blue */
+        }
+
+        #question-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .option-label {
+            display: block;
+            font-size: 1.2em;
+            padding: 10px;
+            margin: 8px 0;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .option-label:hover {
+            background-color: #f0f8ff; 
+            border-color: var(--primary-color);
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.5); 
+            vertical-align: middle;
+        }
+
+        /* Navigation Buttons */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            color: white;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        #start-quiz-btn {
+            background-color: var(--secondary-color);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #start-quiz-btn:hover { background-color: #27ae60; } 
+
+        #next-btn, #submit-btn {
+            background-color: var(--primary-color);
+        }
+
+        #next-btn:hover, #submit-btn:hover { background-color: #2980b9; } 
+
+        #skip-btn {
+            background-color: var(--accent-color);
+        }
+
+        #skip-btn:hover { background-color: #e67e22; } 
+
+        /* Results Section */
+        #results-section {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            border: 3px solid var(--accent-color);
+            border-radius: 15px;
+            margin-top: 20px;
+            background-color: #fffaf0; 
+        }
+
+        #score-display {
+            font-size: 3em;
+            color: var(--secondary-color);
+            margin: 10px 0;
+        }
+
+        #award-display {
+            font-size: 2.2em;
+            font-weight: bolder;
+            margin-bottom: 20px;
+        }
+
+        .gold { color: gold; text-shadow: 2px 2px 4px #c9b130; }
+        .diamond { color: #87ceeb; text-shadow: 2px 2px 4px #4682b4; }
+        .bronze { color: #cd7f32; text-shadow: 2px 2px 4px #a0522d; }
+
+        #comment-display {
+            font-size: 1.4em;
+            margin-bottom: 25px;
+        }
+
+        #print-btn {
+            background-color: #9b59b6; 
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        #print-btn:hover { background-color: #8e44ad; }
+
+        #try-again-btn {
+            background-color: #e74c3c; 
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        #try-again-btn:hover { background-color: #c0392b; }
+        
+        #show-answers-btn {
+            background-color: #1abc9c; 
+            margin-top: 10px;
+        }
+        
+        #show-answers-btn:hover { background-color: #16a085; }
+
+        /* Answer Key Section */
+        #answer-key {
+            display: none;
+            margin-top: 30px;
+            text-align: left;
+            padding: 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            background-color: #f4f6f6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        #answer-key h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .answer-item {
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .answer-item strong {
+            display: block;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+
+        .answer-item span {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Print-specific styles */
+        @media print {
+            body { background-color: white; }
+            .container { box-shadow: none; border: none; }
+            .navigation, #try-again-btn, #start-quiz-btn, #show-answers-btn, #instructions-section, #continue-btn { display: none; } 
+            #results-section { border: none; background-color: white; }
+            h1 { color: black; border-color: black; }
+            .info-input input { border: 1px solid black; }
+            /* Force score/answers to be visible for printing */
+            #results-section, #answer-key { display: block !important; }
+            #logo-container img { border: none; padding: 0; }
+        }
+
+        /* Attempts Info */
+        #attempts-info {
+            text-align: center;
+            font-size: 1em;
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="logo-container">
+            <img src="wiserobotics_logo.jpg" alt="Wise Robotics Logo">
+        </div>
+        
+        <h1>🤖 WISEROBOTICS AND STEM Quiz Time! 💡</h1>
+
+        <div id="instructions-section">
+            <h2>📝 Important Instructions for the Test</h2>
+            <ul>
+                <li>**Total Questions:** This test contains **24 questions** covering basic Robotics and Electronics concepts.</li>
+                <li>**Answering:** Select your answer (A, B, or C) by clicking on the option. Your selection is **automatically saved**.</li>
+                <li>**Navigation:** Use **"Next Question"** to move forward. You can use **"Skip Question"** to move to the next question and come back later.</li>
+                <li>**Trials:** You have a maximum of **2 attempts** to take the entire quiz. Your remaining attempts are shown below.</li>
+                <li>**Submission:** On the final question, the navigation button changes to **"Finish & Get Score! 💯"**. Click this to view your results.</li>
+                <li>**Reviewing:** After your final attempt, the **"Show Correct Answers"** button will appear, allowing you to review the full answer key.</li>
+            </ul>
+            <button id="continue-btn">Continue to Student Details ▶️</button>
+        </div>
+        <div id="info-section">
+            <p style="text-align: center; font-size: 1.1em;">Please enter your details to start the test!</p>
+            <div class="info-input">
+                <label for="student-name">Name:</label>
+                <input type="text" id="student-name" placeholder="Your Full Name" required>
+            </div>
+            <div class="info-input">
+                <label for="student-class">Class:</label>
+                <input type="text" id="student-class" placeholder="Your Class/Grade" required>
+            </div>
+            <button id="start-quiz-btn">Start The Fun! 🎉</button>
+            <p id="attempts-info">Attempts Remaining: 2</p>
+        </div>
+
+        <div id="quiz-section">
+            <h2 id="quiz-heading" style="color: var(--primary-color);"></h2>
+            <div id="question-display">
+                <p id="question-text"></p>
+                <form id="options-form"></form>
+            </div>
+            <div class="navigation">
+                <button id="skip-btn">Skip Question ➡️</button>
+                <button id="next-btn">Next Question ▶️</button>
+                <button id="submit-btn" style="display: none;">Finish & Get Score! 💯</button>
+            </div>
+        </div>
+
+        <div id="results-section">
+            <h2>WISEROBOTICS AND STEM Quiz Results for <span id="result-name" style="color: var(--primary-color);"></span> (<span id="result-class"></span>)</h2>
+            <p style="font-size: 1.5em; font-weight: bold;">Your Score:</p>
+            <p id="score-display"></p>
+            <p id="award-display"></p>
+            <p id="comment-display"></p>
+            <button id="print-btn" onclick="window.print()">Print Result 🖨️</button>
+            <button id="try-again-btn" style="display: none;">Try Again! 🔄</button>
+            <button id="show-answers-btn" style="display: none;">Show Correct Answers 👀</button>
+
+            <div id="answer-key">
+                <h3>Answer Key</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // JAVASCRIPT: Quiz Logic - MODIFIED FOR INSTRUCTIONS FLOW
+        // ----------------------------------------------------
+
+        // --- 1. QUIZ DATA (Re-balanced for A: 8, B: 8, C: 8) ---
+        const quizData = [
+            // A: 8
+            { section: "🧍‍♂️ What a Robot Is", question: "A robot is a machine that can:", options: ["Help people do work", "Eat food", "Sleep like people"], answer: "A" },
+            { question: "Which of these can move and follow instructions?", options: ["Robot", "Book", "Table"], answer: "A" },
+            { question: "Robots are made by:", options: ["People", "Animals", "Trees"], answer: "A" },
+            { section: "⚙️ Importance and Disadvantages of Robots", question: "Robots help people to:", options: ["Do work faster", "Sleep all day", "Waste time"], answer: "A" },
+            { question: "Robots are used in factories to:", options: ["Make cars and machines", "Dance", "Sing songs"], answer: "A" },
+            { section: "💡 LEDs (Light Emitting Diodes)", question: "An LED gives us:", options: ["Light", "Water", "Sound"], answer: "A" },
+            { section: "🧠 Breadboards", question: "A breadboard is used to:", options: ["Build electric circuits easily", "Eat bread", "Store batteries"], answer: "A" },
+            { section: "🔌 Jumpers", question: "A jumper wire helps to:", options: ["Connect parts together", "Cook food", "Paint pictures"], answer: "A" },
+
+            // B: 8
+            { question: "If you could build a robot, what could it help you do?", options: ["Wash dishes", "Fly like a bird", "Rain"], answer: "B" },
+            { question: "When people let robots do everything, they may become:", options: ["Lazy", "Taller", "Smarter"], answer: "B" },
+            { question: "If a robot breaks, who can fix it?", options: ["A person", "A cat", "A table"], answer: "B" },
+            { section: "🦾 Types of Robots", question: "A cleaning robot helps to:", options: ["Sweep or mop", "Cook rice", "Paint pictures"], answer: "B" },
+            { question: "A robot in the hospital helps doctors to:", options: ["Dance", "Treat patients", "Draw on the wall"], answer: "B" },
+            { question: "A robot that delivers food is called a:", options: ["Delivery robot", "Jumping robot", "Singing robot"], answer: "B" },
+            { section: "🧩 Resistors", question: "A resistor helps electricity to:", options: ["Slow down", "Go faster", "Make noise"], answer: "B" },
+            { section: "🔋 Batteries and Switch", question: "We use batteries in:", options: ["Toys and remotes", "Shoes and hats", "Water bottles"], answer: "B" },
+
+            // C: 8
+            { question: "A robot cannot:", options: ["Feel hungry", "Work in a factory", "Clean a floor"], answer: "C" },
+            { question: "Robots can work:", options: ["All day without getting tired", "Only in the morning", "Only when it rains"], answer: "C" },
+            { question: "A robot in space is used to:", options: ["Explore planets", "Eat moon dust", "Sleep"], answer: "C" },
+            { question: "A robot toy can:", options: ["Move, talk, or sing", "Cry like a baby", "Drink water"], answer: "C" },
+            { question: "When an LED is connected to a battery, it will:", options: ["Shine or blink", "Sleep", "Fall down"], answer: "C" },
+            { question: "If there is no resistor, the light may be:", options: ["Too bright", "Off forever", "Cold"], answer: "C" },
+            { question: "If we remove a jumper wire, the light will:", options: ["Turn OFF", "Turn ON", "Jump"], answer: "C" },
+            { question: "The holes on a breadboard help us to:", options: ["Put in wires and parts", "Pour water", "Keep pencils"], answer: "C" },
+        ];
+
+
+        // --- 2. STATE VARIABLES ---
+        let currentQuestionIndex = 0;
+        let shuffledQuizData = []; 
+        const studentAnswers = Array(quizData.length).fill(null); 
+        const totalQuestions = quizData.length;
+        const ATTEMPT_KEY = 'roboticsQuizAttempts';
+        const MAX_ATTEMPTS = 2;
+        const optionLetters = ['A', 'B', 'C'];
+
+        // --- Utility Function for Shuffling (Fisher-Yates) ---
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]]; 
+            }
+            return array;
+        }
+
+        // --- 3. DOM ELEMENTS ---
+        const elements = {
+            instructionsSection: document.getElementById('instructions-section'), // NEW
+            continueBtn: document.getElementById('continue-btn'), // NEW
+            infoSection: document.getElementById('info-section'),
+            studentName: document.getElementById('student-name'),
+            studentClass: document.getElementById('student-class'),
+            startBtn: document.getElementById('start-quiz-btn'),
+            attemptsInfo: document.getElementById('attempts-info'),
+            quizSection: document.getElementById('quiz-section'),
+            quizHeading: document.getElementById('quiz-heading'),
+            questionText: document.getElementById('question-text'),
+            optionsForm: document.getElementById('options-form'),
+            nextBtn: document.getElementById('next-btn'),
+            skipBtn: document.getElementById('skip-btn'),
+            submitBtn: document.getElementById('submit-btn'),
+            resultsSection: document.getElementById('results-section'),
+            resultName: document.getElementById('result-name'),
+            resultClass: document.getElementById('result-class'),
+            scoreDisplay: document.getElementById('score-display'),
+            awardDisplay: document.getElementById('award-display'),
+            commentDisplay: document.getElementById('comment-display'),
+            tryAgainBtn: document.getElementById('try-again-btn'),
+            showAnswersBtn: document.getElementById('show-answers-btn'),
+            answerKey: document.getElementById('answer-key')
+        };
+
+        // --- 4. ATTEMPT MANAGEMENT ---
+        function getAttempts() {
+            return parseInt(localStorage.getItem(ATTEMPT_KEY) || '0');
+        }
+
+        function incrementAttempts() {
+            let attempts = getAttempts();
+            localStorage.setItem(ATTEMPT_KEY, attempts + 1);
+            return attempts + 1;
+        }
+
+        function updateAttemptsInfo() {
+            const attempts = getAttempts();
+            const remaining = MAX_ATTEMPTS - attempts;
+            elements.attemptsInfo.textContent = `Attempts Remaining: ${remaining}`;
+            if (remaining <= 0) {
+                elements.startBtn.disabled = true;
+                elements.startBtn.textContent = 'No Attempts Left 😔';
+            } else {
+                elements.startBtn.disabled = false;
+                elements.startBtn.textContent = 'Start The Fun! 🎉';
+            }
+        }
+
+        // --- 5. QUIZ FLOW FUNCTIONS ---
+        function loadQuestion() {
+            if (currentQuestionIndex >= totalQuestions) {
+                showResults();
+                return;
+            }
+
+            const data = shuffledQuizData[currentQuestionIndex];
+
+            if (data.section) {
+                elements.quizHeading.textContent = `${currentQuestionIndex + 1}/${totalQuestions} | ${data.section}`;
+            } else {
+                 elements.quizHeading.textContent = `${currentQuestionIndex + 1}/${totalQuestions}`;
+            }
+
+            elements.questionText.textContent = data.question;
+            
+            elements.optionsForm.innerHTML = ''; 
+            data.options.forEach((option, index) => {
+                const optionId = `q${currentQuestionIndex}-opt${index}`;
+                const letter = optionLetters[index];
+
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                label.htmlFor = optionId;
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question-${currentQuestionIndex}`;
+                input.id = optionId;
+                input.value = letter;
+                
+                if (studentAnswers[currentQuestionIndex] === letter) {
+                    input.checked = true;
+                }
+
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(` ${letter}. ${option}`));
+                elements.optionsForm.appendChild(label);
+
+                input.addEventListener('change', () => {
+                    studentAnswers[currentQuestionIndex] = letter;
+                });
+            });
+
+            const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
+            elements.nextBtn.style.display = isLastQuestion ? 'none' : 'inline-block';
+            elements.submitBtn.style.display = isLastQuestion ? 'inline-block' : 'none';
+        }
+
+        function saveAndMove(direction = 1) {
+            currentQuestionIndex += direction;
+            
+            if (currentQuestionIndex < 0) {
+                currentQuestionIndex = 0; 
+            }
+            
+            if (currentQuestionIndex >= totalQuestions) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            
+            shuffledQuizData.forEach((data, index) => {
+                const correctAnswerLetter = data.answer; 
+
+                if (studentAnswers[index] === correctAnswerLetter) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            return { correctCount, percentage: Math.round(percentage) };
+        }
+
+        function getAward(percentage) {
+            let award = '';
+            let comment = '';
+            let className = '';
+
+            if (percentage >= 90) {
+                award = 'PLATINUM Genius! 👑✨';
+                comment = "Absolutely brilliant! You are a master of robotics and electronics!";
+                className = 'gold';
+            } else if (percentage >= 75) {
+                award = 'GOLD Medal! 🏆⭐';
+                comment = "Outstanding performance! You know your circuits and bots!";
+                className = 'gold';
+            } else if (percentage >= 60) {
+                award = 'SILVER Star! 🥈🌟';
+                comment = "Great job! A few more steps and you'll reach the top!";
+                className = 'diamond';
+            } else if (percentage >= 40) {
+                award = 'BRONZE Ribbon! 🥉🎀';
+                comment = "Solid effort! Review the sections you missed and try again!";
+                className = 'bronze';
+            } else {
+                award = 'Keep Learning! 💪';
+                comment = "The world of tech is vast! Keep studying and try again to improve!";
+                className = '';
+            }
+
+            return { award, comment, className };
+        }
+
+        function showResults() {
+            elements.quizSection.style.display = 'none';
+            elements.resultsSection.style.display = 'block';
+            elements.answerKey.style.display = 'none'; 
+
+            const { correctCount, percentage } = calculateScore();
+            const { award, comment, className } = getAward(percentage);
+
+            elements.resultName.textContent = elements.studentName.value;
+            elements.resultClass.textContent = elements.studentClass.value;
+            elements.scoreDisplay.textContent = `${percentage}% (${correctCount}/${totalQuestions})`;
+            elements.scoreDisplay.style.color = className ? '' : elements.scoreDisplay.style.color;
+
+            elements.awardDisplay.textContent = award;
+            elements.awardDisplay.className = className;
+            elements.commentDisplay.textContent = comment;
+
+            const currentAttempts = getAttempts();
+            const attemptsLeft = MAX_ATTEMPTS - currentAttempts;
+
+            if (attemptsLeft > 0) {
+                elements.tryAgainBtn.style.display = 'inline-block';
+                elements.showAnswersBtn.style.display = 'none';
+            } else {
+                elements.tryAgainBtn.style.display = 'none';
+                elements.showAnswersBtn.style.display = 'inline-block';
+            }
+        }
+
+        function generateAnswerKey() {
+            let html = '<h3>Answer Key (Questions in the order you saw them)</h3>';
+            let currentSection = '';
+
+            shuffledQuizData.forEach((data, index) => {
+                if (data.section && data.section !== currentSection) {
+                    html += `<h4>${data.section}</h4>`;
+                    currentSection = data.section;
+                }
+                
+                const correctAnswerLetter = data.answer; 
+                const correctOptionText = data.options[optionLetters.indexOf(correctAnswerLetter)]; 
+
+                html += `<div class="answer-item">`;
+                html += `<strong>${index + 1}. ${data.question}</strong>`;
+                html += `Correct Answer: <span>${correctAnswerLetter}. ${correctOptionText}</span>`;
+                html += `</div>`;
+            });
+
+            elements.answerKey.innerHTML = html;
+            elements.answerKey.style.display = 'block';
+            elements.showAnswersBtn.style.display = 'none'; 
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            studentAnswers.fill(null);
+            elements.resultsSection.style.display = 'none';
+            
+            if (getAttempts() < MAX_ATTEMPTS) {
+                elements.instructionsSection.style.display = 'block';
+                elements.infoSection.style.display = 'none';
+            } else {
+                elements.infoSection.style.display = 'block';
+            }
+            elements.quizSection.style.display = 'none';
+            elements.showAnswersBtn.style.display = 'none';
+            elements.answerKey.style.display = 'none';
+            updateAttemptsInfo();
+        }
+        
+        // --- 6. EVENT LISTENERS ---
+        
+        // NEW EVENT LISTENER: Continue Button
+        elements.continueBtn.addEventListener('click', () => {
+             elements.instructionsSection.style.display = 'none';
+             elements.infoSection.style.display = 'block';
+        });
+
+
+        elements.startBtn.addEventListener('click', () => {
+            const name = elements.studentName.value.trim();
+            const className = elements.studentClass.value.trim();
+
+            if (!name || !className) {
+                alert("Please enter your Name and Class to start the quiz!");
+                return;
+            }
+            
+            if (getAttempts() >= MAX_ATTEMPTS) {
+                 alert("You have used all your attempts. You cannot start the quiz.");
+                 return;
+            }
+
+            shuffledQuizData = shuffleArray([...quizData]); 
+            
+            incrementAttempts();
+
+            elements.infoSection.style.display = 'none';
+            elements.quizSection.style.display = 'block';
+
+            currentQuestionIndex = 0;
+            studentAnswers.fill(null); 
+            loadQuestion();
+        });
+
+        elements.nextBtn.addEventListener('click', () => saveAndMove(1));
+        elements.skipBtn.addEventListener('click', () => saveAndMove(1));
+        elements.submitBtn.addEventListener('click', showResults);
+        elements.tryAgainBtn.addEventListener('click', resetQuiz);
+        elements.showAnswersBtn.addEventListener('click', generateAnswerKey);
+
+        // Initial setup: Ensure only instructions are visible on load
+        updateAttemptsInfo();
+        elements.infoSection.style.display = 'none'; // Hide info section
+    </script>
+</body>
+</html>
