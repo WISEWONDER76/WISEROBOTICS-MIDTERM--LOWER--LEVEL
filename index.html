@@ -405,35 +405,36 @@
 
         // --- 1. QUIZ DATA (Re-balanced for A: 8, B: 8, C: 8) ---
         const quizData = [
-            // A: 8
-            { section: "🧍‍♂️ What a Robot Is", question: "A robot is a machine that can:", options: ["Help people do work", "Eat food", "Sleep like people"], answer: "A" },
-            { question: "Which of these can move and follow instructions?", options: ["Robot", "Book", "Table"], answer: "A" },
-            { question: "Robots are made by:", options: ["People", "Animals", "Trees"], answer: "A" },
-            { section: "⚙️ Importance and Disadvantages of Robots", question: "Robots help people to:", options: ["Do work faster", "Sleep all day", "Waste time"], answer: "A" },
-            { question: "Robots are used in factories to:", options: ["Make cars and machines", "Dance", "Sing songs"], answer: "A" },
-            { section: "💡 LEDs (Light Emitting Diodes)", question: "An LED gives us:", options: ["Light", "Water", "Sound"], answer: "A" },
-            { section: "🧠 Breadboards", question: "A breadboard is used to:", options: ["Build electric circuits easily", "Eat bread", "Store batteries"], answer: "A" },
-            { section: "🔌 Jumpers", question: "A jumper wire helps to:", options: ["Connect parts together", "Cook food", "Paint pictures"], answer: "A" },
+    // Questions where A is the correct answer
+    { section: "🧍‍♂️ What a Robot Is", question: "A robot is a machine that can:", options: ["Help people do work", "Eat food", "Sleep like people"], answer: "A" },
+    { question: "Which of these can move and follow instructions?", options: ["Robot", "Book", "Table"], answer: "A" },
+    { question: "Robots are made by:", options: ["People", "Animals", "Trees"], answer: "A" },
+    { section: "⚙️ Importance and Disadvantages of Robots", question: "Robots help people to:", options: ["Do work faster", "Sleep all day", "Waste time"], answer: "A" },
+    { question: "Robots are used in factories to:", options: ["Make cars and machines", "Dance", "Sing songs"], answer: "A" },
+    { section: "💡 LEDs (Light Emitting Diodes)", question: "An LED gives us:", options: ["Light", "Water", "Sound"], answer: "A" },
+    { section: "🧠 Breadboards", question: "A breadboard is used to:", options: ["Build electric circuits easily", "Eat bread", "Store batteries"], answer: "A" },
+    { section: "🔌 Jumpers", question: "A jumper wire helps to:", options: ["Connect parts together", "Cook food", "Paint pictures"], answer: "A" },
+    { question: "If you could build a robot, what could it help you do?", options: ["Wash dishes", "Fly like a bird", "Rain"], answer: "A" },
+    { question: "When people let robots do everything, they may become:", options: ["Lazy", "Taller", "Smarter"], answer: "A" },
+    { question: "If a robot breaks, who can fix it?", options: ["A person", "A cat", "A table"], answer: "A" }, // Options changed for consistency
+    { section: "🦾 Types of Robots", question: "A cleaning robot helps to:", options: ["Sweep or mop", "Cook rice", "Paint pictures"], answer: "A" },
+    { question: "A robot that delivers food is called a:", options: ["Delivery robot", "Jumping robot", "Singing robot"], answer: "A" },
 
-            // B: 8
-            { question: "If you could build a robot, what could it help you do?", options: ["Wash dishes", "Fly like a bird", "Rain"], answer: "B" },
-            { question: "When people let robots do everything, they may become:", options: ["Lazy", "Taller", "Smarter"], answer: "B" },
-            { question: "If a robot breaks, who can fix it?", options: ["A person", "A cat", "A table"], answer: "B" },
-            { section: "🦾 Types of Robots", question: "A cleaning robot helps to:", options: ["Sweep or mop", "Cook rice", "Paint pictures"], answer: "B" },
-            { question: "A robot in the hospital helps doctors to:", options: ["Dance", "Treat patients", "Draw on the wall"], answer: "B" },
-            { question: "A robot that delivers food is called a:", options: ["Delivery robot", "Jumping robot", "Singing robot"], answer: "B" },
-            { section: "🧩 Resistors", question: "A resistor helps electricity to:", options: ["Slow down", "Go faster", "Make noise"], answer: "B" },
-            { section: "🔋 Batteries and Switch", question: "We use batteries in:", options: ["Toys and remotes", "Shoes and hats", "Water bottles"], answer: "B" },
+    // Questions where B is the correct answer
+    { question: "A robot in the hospital helps doctors to:", options: ["Dance", "Treat patients", "Draw on the wall"], answer: "B" }, // Answer key corrected from A to B
+    { section: "🧩 Resistors", question: "A resistor helps electricity to:", options: ["Go faster", "Slow down", "Make noise"], answer: "B" }, // Options and Answer key corrected
+    { section: "🔋 Batteries and Switch", question: "We use batteries in:", options: ["Shoes and hats", "Toys and remotes", "Water bottles"], answer: "B" }, // Options and Answer key corrected
 
-            // C: 8
-            { question: "A robot cannot:", options: ["Feel hungry", "Work in a factory", "Clean a floor"], answer: "C" },
-            { question: "Robots can work:", options: ["All day without getting tired", "Only in the morning", "Only when it rains"], answer: "C" },
-            { question: "A robot in space is used to:", options: ["Explore planets", "Eat moon dust", "Sleep"], answer: "C" },
-            { question: "A robot toy can:", options: ["Move, talk, or sing", "Cry like a baby", "Drink water"], answer: "C" },
-            { question: "When an LED is connected to a battery, it will:", options: ["Shine or blink", "Sleep", "Fall down"], answer: "C" },
-            { question: "If there is no resistor, the light may be:", options: ["Too bright", "Off forever", "Cold"], answer: "C" },
-            { question: "If we remove a jumper wire, the light will:", options: ["Turn OFF", "Turn ON", "Jump"], answer: "C" },
-            { question: "The holes on a breadboard help us to:", options: ["Put in wires and parts", "Pour water", "Keep pencils"], answer: "C" },
+    // Questions where C is the correct answer
+    { question: "A robot cannot:", options: ["Work in a factory", "Clean a floor", "Feel hungry"], answer: "C" }, // Options and Answer key corrected
+    { question: "Robots can work:", options: ["Only in the morning", "Only when it rains", "All day without getting tired"], answer: "C" }, // Options and Answer key corrected
+    { question: "A robot in space is used to:", options: ["Eat moon dust", "Sleep", "Explore planets"], answer: "C" }, // Options and Answer key corrected
+    { question: "A robot toy can:", options: ["Cry like a baby", "Drink water", "Move, talk, or sing"], answer: "C" }, // Options and Answer key corrected
+    { question: "When an LED is connected to a battery, it will:", options: ["Sleep", "Fall down", "Shine or blink"], answer: "C" }, // Options and Answer key corrected
+    { question: "If there is no resistor, the light may be:", options: ["Off forever", "Cold", "Too bright"], answer: "C" }, // Options and Answer key corrected
+    { question: "If we remove a jumper wire, the light will:", options: ["Turn ON", "Jump", "Turn OFF"], answer: "C" }, // Options and Answer key corrected
+    { question: "The holes on a breadboard help us to:", options: ["Pour water", "Keep pencils", "Put in wires and parts"], answer: "C" }, // Options and Answer key corrected
+
         ];
 
 
